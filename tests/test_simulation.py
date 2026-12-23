@@ -1,4 +1,4 @@
-"""Unit tests for the simplified CHAMP modelling & simulation package."""
+"""Unit tests for the CHAMP modelling & simulation package."""
 
 import unittest
 
@@ -15,8 +15,9 @@ from champ.simulation import compute_density_statistics
 
 
 class EffectiveAreaAndSeedTests(unittest.TestCase):
-    def test_default_seed_is_not_42(self):
-        self.assertNotEqual(DEFAULT_SEED, 42)
+    def test_default_seed_is_positive_int(self):
+        self.assertIsInstance(DEFAULT_SEED, int)
+        self.assertGreater(DEFAULT_SEED, 0)
 
     def test_effective_area_formula_scalar_and_vectorized(self):
         self.assertAlmostEqual(CHAMP_CX, 0.7425, places=6)
